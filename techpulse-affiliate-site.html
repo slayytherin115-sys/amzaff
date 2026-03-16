@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechPulse – Expert Tech Reviews & Buying Guides</title>
+<meta name="description" content="Expert technology product reviews, comparisons, and buying guides. Find the best gadgets and electronics with TechPulse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --card: #1a1a24;
+    --card-hover: #1f1f2e;
+    --border: #2a2a3a;
+    --border-bright: #3a3a55;
+    --accent: #00d4aa;
+    --accent2: #0099ff;
+    --accent-glow: rgba(0,212,170,0.15);
+    --text: #f0f0f5;
+    --text2: #a0a0b8;
+    --text3: #6a6a85;
+    --yellow: #ffd700;
+    --red: #ff4a6e;
+    --green: #00d4aa;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.5);
+    --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+  a:hover { color: var(--accent2); }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  /* ===== DISCLOSURE BANNER ===== */
+  .disclosure-banner {
+    background: linear-gradient(90deg, #0d1a14, #0d1620);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.01em;
+  }
+  .disclosure-banner a { color: var(--accent); font-size: 12px; }
+
+  /* ===== HEADER & NAV ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 64px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 22px;
+    color: var(--text); letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    color: var(--text2); font-size: 13.5px; font-weight: 500;
+    padding: 6px 14px; border-radius: 8px;
+    transition: all var(--transition);
+  }
+  nav a:hover, nav a.active { color: var(--text); background: var(--card); }
+  .nav-cta {
+    background: var(--accent) !important; color: var(--bg) !important;
+    font-weight: 600 !important; margin-left: 8px;
+  }
+  .nav-cta:hover { background: #00f0c0 !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text2); border-radius: 2px; transition: all var(--transition); }
+  .mobile-nav {
+    display: none; flex-direction: column;
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 12px 24px 20px;
+  }
+  .mobile-nav a { color: var(--text2); padding: 10px 0; font-size: 15px; border-bottom: 1px solid var(--border); }
+  .mobile-nav a:last-child { border: none; }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== SECTION ===== */
+  section { padding: 80px 0; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-glow); border: 1px solid rgba(0,212,170,0.3);
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 5px 12px; border-radius: 100px; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800; line-height: 1.15; letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .section-sub { color: var(--text2); font-size: 16px; max-width: 560px; margin-bottom: 48px; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 88vh; display: flex; align-items: center;
+    position: relative; overflow: hidden; padding: 80px 0;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,212,170,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(0,153,255,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.25; z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.3);
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+    font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800; line-height: 1.08; letter-spacing: -2px; margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 18px; color: var(--text2); margin-bottom: 40px; max-width: 480px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: var(--radius); font-weight: 600;
+    font-size: 14px; cursor: pointer; border: none;
+    font-family: var(--font-body); transition: all var(--transition); white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { background: #00f0c0; color: var(--bg); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,212,170,0.3); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-bright); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; }
+  .hero-stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text); }
+  .hero-stat-label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+  .hero-visual {
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    width: 520px; z-index: 1;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 24px; box-shadow: var(--shadow-card);
+    display: none;
+  }
+  @media(min-width:1000px){ .hero-visual { display: block; right: 24px; } }
+
+  /* ===== FEATURED STRIP ===== */
+  .featured-strip {
+    background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .strip-inner {
+    display: flex; align-items: center; gap: 48px;
+    overflow-x: auto; padding: 0 24px;
+    scrollbar-width: none;
+  }
+  .strip-inner::-webkit-scrollbar { display: none; }
+  .strip-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1.5px; white-space: nowrap; flex-shrink: 0; }
+  .strip-item { display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer; }
+  .strip-icon { width: 36px; height: 36px; background: var(--card); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .strip-name { font-size: 13px; font-weight: 500; color: var(--text2); white-space: nowrap; }
+  .strip-rating { font-size: 11px; color: var(--accent); }
+
+  /* ===== PRODUCT CARDS ===== */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .product-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: all var(--transition); cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover { border-color: var(--border-bright); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.6); }
+  .product-img {
+    height: 200px; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative; overflow: hidden;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--accent); color: var(--bg); font-size: 10px; font-weight: 700;
+    padding: 3px 9px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .product-badge.hot { background: var(--red); }
+  .product-badge.new { background: var(--accent2); }
+  .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .product-category { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 8px; }
+  .product-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+  .product-desc { font-size: 13px; color: var(--text2); margin-bottom: 14px; line-height: 1.6; }
+  .product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .stars { color: var(--yellow); font-size: 13px; letter-spacing: 1px; }
+  .rating-num { font-weight: 700; font-size: 14px; }
+  .rating-count { font-size: 12px; color: var(--text3); }
+  .product-features { margin-bottom: 16px; }
+  .product-features li {
+    font-size: 12px; color: var(--text2); padding: 3px 0;
+    padding-left: 16px; position: relative;
+  }
+  .product-features li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .pros, .cons { background: var(--bg3); border-radius: 8px; padding: 10px 12px; }
+  .pros-title { font-size: 10px; color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .cons-title { font-size: 10px; color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .pros li, .cons li { font-size: 11px; color: var(--text2); padding: 2px 0; padding-left: 12px; position: relative; }
+  .pros li::before { content: '+'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .cons li::before { content: '−'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .product-price { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+  .product-price span { font-size: 13px; font-weight: 400; color: var(--text3); text-decoration: line-through; margin-left: 6px; }
+  .btn-amazon {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #ff9900, #ffb347);
+    color: #1a0a00; font-weight: 700; font-size: 13px;
+    padding: 12px 20px; border-radius: var(--radius); border: none; cursor: pointer;
+    transition: all var(--transition); font-family: var(--font-body); margin-top: auto;
+    text-decoration: none;
+  }
+  .btn-amazon:hover { background: linear-gradient(135deg, #ffb347, #ffc66d); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,153,0,0.4); color: #1a0a00; }
+  .btn-amazon::before { content: ''; display: inline-block; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a0a00' d='M13.23 10.56v-.09c-1.11.02-2.27.12-2.27 1.21 0 .49.28.85.77.85.52 0 1.04-.32 1.27-.81.05-.12.23-.34.23-1.16zM3.67 16.95c2.37 1.72 5.39 2.6 8.59 2.6 2.27 0 4.52-.52 6.62-1.54.31-.14.04-.66-.28-.52-2.35.96-4.81 1.35-7.22 1.35-2.93 0-5.77-.74-8.14-2.25-.19-.12-.41.1-.26.28zm-.37 1.92c-.22-.18-.17.13-.02.28 3.29 2.85 7.7 3.52 11.44 2.29a.26.26 0 0 0-.01-.49c-3.38.5-7.24-.08-10.22-1.98-.37-.25-.85-.46-1.19-.1zm16.26-7.3c-.12-1.22-.87-1.9-2.37-2.13-.46-.07-1.48-.1-2.23-.01l-1.43.2c-.03.01-.05.04-.04.07.05.34.36 1.52.37 1.76.01.03.04.05.07.04.48-.09 1.05-.18 1.54-.18.51 0 1 .06 1.38.28.52.3.7.88.7 1.45v.31c-.68.06-1.45.14-2.12.28-1.38.29-2.74 1.02-2.74 2.66 0 1.67 1.14 2.41 2.44 2.41 1.17 0 1.92-.38 2.58-1.16l.08.8c.01.06.07.09.13.09h1.78c.08 0 .13-.07.13-.15l-.27-6.72z'/%3E%3C/svg%3E") no-repeat center/contain; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .comparison-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+  .comparison-table th {
+    background: var(--card); padding: 16px 20px;
+    font-family: var(--font-display); font-size: 13px; font-weight: 700;
+    text-align: left; border-bottom: 1px solid var(--border);
+    color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .comparison-table th.product-col { color: var(--accent); }
+  .comparison-table td {
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    font-size: 13.5px; vertical-align: middle;
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .comparison-table .check { color: var(--green); font-size: 16px; }
+  .comparison-table .cross { color: var(--red); font-size: 16px; }
+  .comparison-table .prod-name { font-weight: 600; color: var(--text); }
+  .comparison-table .rating-cell { color: var(--yellow); }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); }
+  .top-pick-badge {
+    display: inline-block; background: var(--accent); color: var(--bg);
+    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; margin-left: 6px;
+  }
+
+  /* ===== BLOG CARDS ===== */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+  .blog-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; transition: all var(--transition); cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .blog-card:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .blog-img { height: 180px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+  .blog-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); color: var(--text2);
+    font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .blog-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .blog-meta { display: flex; gap: 12px; margin-bottom: 10px; }
+  .blog-date, .blog-read { font-size: 11px; color: var(--text3); }
+  .blog-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+  .blog-excerpt { font-size: 13px; color: var(--text2); line-height: 1.65; flex: 1; }
+  .blog-footer { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .blog-author { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text3); }
+  .author-avatar { width: 24px; height: 24px; background: var(--accent-glow); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .read-more { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter-section {
+    background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(0,153,255,0.06));
+    border: 1px solid rgba(0,212,170,0.2); border-radius: var(--radius-lg);
+    padding: 60px 48px; text-align: center; margin: 0 24px;
+  }
+  .newsletter-section h2 { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+  .newsletter-section p { color: var(--text2); margin-bottom: 32px; }
+  .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; background: var(--bg); border: 1px solid var(--border);
+    padding: 13px 16px; border-radius: var(--radius); color: var(--text);
+    font-size: 14px; font-family: var(--font-body); outline: none;
+  }
+  .newsletter-form input:focus { border-color: var(--accent); }
+  .newsletter-form input::placeholder { color: var(--text3); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 64px 0 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .logo { margin-bottom: 14px; }
+  .footer-desc { font-size: 13px; color: var(--text3); line-height: 1.7; }
+  .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text2); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 13px; color: var(--text3); padding: 4px 0; transition: color var(--transition); }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 12px; }
+  .footer-copy { font-size: 12px; color: var(--text3); }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { font-size: 12px; color: var(--text3); }
+  .footer-disclosure { margin-top: 16px; font-size: 11px; color: var(--text3); line-height: 1.6; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  /* ===== INNER PAGE STYLES ===== */
+  .page-hero {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 64px 0;
+  }
+  .page-hero-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 12px; }
+  .page-hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+  .page-hero p { color: var(--text2); font-size: 16px; max-width: 560px; }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 100px; border: 1px solid var(--border);
+    background: transparent; color: var(--text2); font-size: 12px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body); transition: all var(--transition);
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+
+  /* ===== REVIEW PAGE ===== */
+  .review-full { max-width: 860px; margin: 0 auto; }
+  .review-header { margin-bottom: 40px; }
+  .review-meta { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .review-score {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 24px; text-align: center; min-width: 90px;
+  }
+  .score-num { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .score-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .review-body h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 32px 0 14px; }
+  .review-body p { color: var(--text2); margin-bottom: 16px; line-height: 1.75; }
+  .review-body ul { margin-bottom: 16px; padding-left: 20px; list-style: disc; }
+  .review-body ul li { color: var(--text2); margin-bottom: 6px; }
+
+  /* ===== ABOUT PAGE ===== */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .team-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; }
+  .team-avatar { width: 72px; height: 72px; background: var(--accent-glow); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; border: 2px solid rgba(0,212,170,0.3); }
+  .team-name { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .team-role { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .team-bio { font-size: 12px; color: var(--text3); line-height: 1.6; }
+
+  /* ===== CONTACT PAGE ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact-form label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .contact-form input, .contact-form textarea, .contact-form select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    padding: 12px 16px; border-radius: var(--radius); color: var(--text);
+    font-size: 14px; font-family: var(--font-body); outline: none; margin-bottom: 20px;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .contact-info-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contact-icon { width: 44px; height: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+
+  /* ===== POLICY PAGES ===== */
+  .policy-content { max-width: 780px; }
+  .policy-content h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 36px 0 12px; }
+  .policy-content p, .policy-content li { color: var(--text2); line-height: 1.75; margin-bottom: 12px; }
+  .policy-content ul { padding-left: 20px; list-style: disc; margin-bottom: 16px; }
+  .policy-content .highlight-box { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; margin: 24px 0; }
+  .policy-content .highlight-box p { margin: 0; color: var(--text); font-weight: 500; }
+
+  /* ===== UTILITIES ===== */
+  .text-accent { color: var(--accent); }
+  .text-muted { color: var(--text3); }
+  .link-arrow::after { content: ' →'; }
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+  .tag { display: inline-block; background: var(--bg3); border: 1px solid var(--border); color: var(--text3); font-size: 11px; padding: 3px 10px; border-radius: 100px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-stats { gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .newsletter-section { padding: 40px 24px; }
+    .newsletter-form { flex-direction: column; }
+    section { padding: 60px 0; }
+    .products-grid { grid-template-columns: 1fr; }
+  }
+  @media(max-width:480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 16px; }
+    .comparison-table { font-size: 12px; }
+    .comparison-table th, .comparison-table td { padding: 10px 12px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .hero-content > * { animation: fadeInUp 0.6s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- DISCLOSURE BANNER -->
+<div class="disclosure-banner">
+  ⚡ <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. &nbsp;|&nbsp; <a href="#" onclick="showPage('disclosure')">Full Disclosure</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer;">
+      <span class="logo-dot"></span>TechPulse
+    </div>
+    <nav>
+      <a href="#" class="active" onclick="showPage('home');setActive(this)">Home</a>
+      <a href="#" onclick="showPage('reviews');setActive(this)">Reviews</a>
+      <a href="#" onclick="showPage('top-picks');setActive(this)">Top Picks</a>
+      <a href="#" onclick="showPage('blog');setActive(this)">Blog</a>
+      <a href="#" onclick="showPage('about');setActive(this)">About</a>
+      <a href="#" onclick="showPage('contact');setActive(this)" class="nav-cta">Contact</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMobile()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="showPage('home');closeMobile()">Home</a>
+    <a href="#" onclick="showPage('reviews');closeMobile()">Reviews</a>
+    <a href="#" onclick="showPage('top-picks');closeMobile()">Top Picks</a>
+    <a href="#" onclick="showPage('blog');closeMobile()">Blog</a>
+    <a href="#" onclick="showPage('about');closeMobile()">About</a>
+    <a href="#" onclick="showPage('contact');closeMobile()">Contact</a>
+    <a href="#" onclick="showPage('privacy');closeMobile()">Privacy Policy</a>
+    <a href="#" onclick="showPage('disclosure');closeMobile()">Affiliate Disclosure</a>
+  </div>
+</header>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="hero-badge-dot"></span>Trusted Tech Reviews</div>
+        <h1>Find Your Next<br><span>Favorite Gadget</span></h1>
+        <p class="hero-sub">Expert reviews, unbiased comparisons, and curated buying guides for the latest tech products and gadgets.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('top-picks')">Browse Top Picks</button>
+          <button class="btn btn-outline" onclick="showPage('reviews')">Read Reviews</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Products Reviewed</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.9★</div>
+            <div class="hero-stat-label">Reader Rating</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">120K+</div>
+            <div class="hero-stat-label">Monthly Readers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED STRIP -->
+  <div class="featured-strip">
+    <div class="strip-inner">
+      <span class="strip-label">Featured ·</span>
+      <div class="strip-item"><div class="strip-icon">🎧</div><div><div class="strip-name">Sony WH-1000XM5</div><div class="strip-rating">★★★★★ 4.9</div></div></div>
+      <div class="strip-item"><div class="strip-icon">📱</div><div><div class="strip-name">iPhone 16 Pro Max</div><div class="strip-rating">★★★★★ 4.8</div></div></div>
+      <div class="strip-item"><div class="strip-icon">⌨️</div><div><div class="strip-name">Keychron Q1 Pro</div><div class="strip-rating">★★★★☆ 4.7</div></div></div>
+      <div class="strip-item"><div class="strip-icon">🖥️</div><div><div class="strip-name">LG UltraGear 27GP950</div><div class="strip-rating">★★★★★ 4.8</div></div></div>
+      <div class="strip-item"><div class="strip-icon">⌚</div><div><div class="strip-name">Apple Watch Ultra 2</div><div class="strip-rating">★★★★★ 4.9</div></div></div>
+      <div class="strip-item"><div class="strip-icon">📷</div><div><div class="strip-name">Sony A7C II</div><div class="strip-rating">★★★★★ 4.8</div></div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">★ Editor's Choice</div>
+          <div class="section-title">Featured Products</div>
+          <p class="section-sub">Hand-picked by our editorial team for exceptional performance and value.</p>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('reviews')">View All Reviews →</button>
+      </div>
+      <div class="products-grid">
+        <!-- Card 1 -->
+        <div class="product-card">
+          <div class="product-img">🎧<div class="product-badge">Best Seller</div></div>
+          <div class="product-body">
+            <div class="product-category">Headphones</div>
+            <div class="product-name">Sony WH-1000XM5</div>
+            <div class="product-desc">The gold standard for noise-cancelling headphones with incredible audio and 30-hour battery life.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="rating-count">(12,438)</span></div>
+            <ul class="product-features">
+              <li>Industry-leading ANC technology</li>
+              <li>30-hour battery life</li>
+              <li>LDAC Hi-Res Audio support</li>
+              <li>Speak-to-Chat & auto pause</li>
+            </ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Best-in-class ANC</li><li>Premium comfort</li><li>Great call quality</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Pricey</li><li>No IP rating</li><li>Non-foldable</li></ul></div>
+            </div>
+            <div class="product-price">$279<span>$349</span></div>
+            <a href="https://www.amazon.com/s?k=Sony+WH-1000XM5&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="product-card">
+          <div class="product-img">⌨️<div class="product-badge new">New</div></div>
+          <div class="product-body">
+            <div class="product-category">Keyboards</div>
+            <div class="product-name">Keychron Q1 Pro</div>
+            <div class="product-desc">Premium wireless mechanical keyboard with QMK/VIA support in a gorgeous aluminum chassis.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="rating-count">(3,821)</span></div>
+            <ul class="product-features">
+              <li>QMK/VIA fully programmable</li>
+              <li>2.4GHz & Bluetooth 5.1</li>
+              <li>Gasket-mounted for soft typing</li>
+              <li>Hot-swappable switches</li>
+            </ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Wireless + wired</li><li>Great build quality</li><li>Customizable</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Heavy</li><li>No RGB on base</li><li>US layout only</li></ul></div>
+            </div>
+            <div class="product-price">$169<span>$199</span></div>
+            <a href="https://www.amazon.com/s?k=Keychron+Q1+Pro&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="product-card">
+          <div class="product-img">🖥️<div class="product-badge hot">Hot</div></div>
+          <div class="product-body">
+            <div class="product-category">Monitors</div>
+            <div class="product-name">LG UltraGear 27GP950</div>
+            <div class="product-desc">4K Nano IPS gaming monitor with 144Hz refresh rate — stunning colors for work and play.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="rating-count">(7,203)</span></div>
+            <ul class="product-features">
+              <li>4K UHD 3840×2160 resolution</li>
+              <li>144Hz with 1ms response</li>
+              <li>NVIDIA G-SYNC compatible</li>
+              <li>98% DCI-P3 color coverage</li>
+            </ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Stunning colors</li><li>Great for gaming</li><li>USB-C hub</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Expensive</li><li>No built-in speakers</li><li>Large footprint</li></ul></div>
+            </div>
+            <div class="product-price">$649<span>$849</span></div>
+            <a href="https://www.amazon.com/s?k=LG+UltraGear+27GP950&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON SECTION -->
+  <section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">⚖ Compare</div>
+      <div class="section-title">Wireless Earbuds Comparison</div>
+      <p class="section-sub">Side-by-side breakdown of the top wireless earbuds in 2025.</p>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th class="product-col">Price</th>
+              <th>ANC</th>
+              <th>Battery</th>
+              <th>Waterproof</th>
+              <th>Wireless</th>
+              <th>Rating</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="prod-name">Sony WF-1000XM5</span><span class="top-pick-badge">Top Pick</span></td>
+              <td>$279</td>
+              <td><span class="check">✓</span></td>
+              <td>8h (+24h)</td>
+              <td>IPX4</td>
+              <td>LDAC / BT5.3</td>
+              <td class="rating-cell">★★★★★ 4.9</td>
+              <td><a href="https://www.amazon.com/s?k=Sony+WF-1000XM5&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span class="prod-name">Apple AirPods Pro 2</span></td>
+              <td>$249</td>
+              <td><span class="check">✓</span></td>
+              <td>6h (+30h)</td>
+              <td>IP54</td>
+              <td>BT5.3</td>
+              <td class="rating-cell">★★★★★ 4.8</td>
+              <td><a href="https://www.amazon.com/s?k=AirPods+Pro+2&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span class="prod-name">Bose QuietComfort Earbuds II</span></td>
+              <td>$299</td>
+              <td><span class="check">✓</span></td>
+              <td>6h (+24h)</td>
+              <td>IPX4</td>
+              <td>BT5.3</td>
+              <td class="rating-cell">★★★★☆ 4.6</td>
+              <td><a href="https://www.amazon.com/s?k=Bose+QuietComfort+Earbuds+II&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span class="prod-name">Samsung Galaxy Buds3 Pro</span></td>
+              <td>$229</td>
+              <td><span class="check">✓</span></td>
+              <td>6h (+30h)</td>
+              <td>IPX7</td>
+              <td>BT5.4</td>
+              <td class="rating-cell">★★★★☆ 4.5</td>
+              <td><a href="https://www.amazon.com/s?k=Samsung+Galaxy+Buds3+Pro&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span class="prod-name">Jabra Evolve2 Buds</span></td>
+              <td>$199</td>
+              <td><span class="check">✓</span></td>
+              <td>7h (+23h)</td>
+              <td>IP57</td>
+              <td>BT5.2</td>
+              <td class="rating-cell">★★★★☆ 4.4</td>
+              <td><a href="https://www.amazon.com/s?k=Jabra+Evolve2+Buds&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG / BUYING GUIDES -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">📖 Buying Guides</div>
+          <div class="section-title">Latest Guides & Reviews</div>
+          <p class="section-sub">Deep-dive articles to help you make smarter buying decisions.</p>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('blog')">All Articles →</button>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card" onclick="showPage('blog')">
+          <div class="blog-img">🎧<div class="blog-tag">Buying Guide</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 15, 2025</span><span class="blog-read">8 min read</span></div>
+            <div class="blog-title">Best Noise Cancelling Headphones 2025: Complete Buyer's Guide</div>
+            <div class="blog-excerpt">We tested 20+ pairs so you don't have to. Here's everything you need to know before buying your next headphones.</div>
+            <div class="blog-footer">
+              <div class="blog-author"><div class="author-avatar">👤</div>Alex Chen</div>
+              <span class="read-more link-arrow">Read More</span>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card" onclick="showPage('blog')">
+          <div class="blog-img">💻<div class="blog-tag">Review</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 10, 2025</span><span class="blog-read">12 min read</span></div>
+            <div class="blog-title">MacBook Pro M4 vs Dell XPS 15: Which Laptop Should You Buy?</div>
+            <div class="blog-excerpt">An exhaustive head-to-head comparison between Apple's M4 chip and Intel's latest — performance, battery, and value.</div>
+            <div class="blog-footer">
+              <div class="blog-author"><div class="author-avatar">👤</div>Sarah Kim</div>
+              <span class="read-more link-arrow">Read More</span>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card" onclick="showPage('blog')">
+          <div class="blog-img">📷<div class="blog-tag">Top List</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 5, 2025</span><span class="blog-read">10 min read</span></div>
+            <div class="blog-title">10 Best Mirrorless Cameras for Beginners in 2025</div>
+            <div class="blog-excerpt">From Sony to Fujifilm, we break down the best entry-level mirrorless cameras for every budget and use case.</div>
+            <div class="blog-footer">
+              <div class="blog-author"><div class="author-avatar">👤</div>Mike Torres</div>
+              <span class="read-more link-arrow">Read More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="container" style="padding-bottom:80px;">
+    <div class="newsletter-section">
+      <div class="section-label">📬 Newsletter</div>
+      <h2>Stay Ahead of the Curve</h2>
+      <p>Get the latest tech reviews, deals, and buying guides delivered weekly. No spam, unsubscribe anytime.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com">
+        <button class="btn btn-primary">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- END HOME PAGE -->
+
+<!-- ===================== REVIEWS PAGE ===================== -->
+<div class="page" id="page-reviews">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Expert Reviews</div>
+      <h1>Product Reviews</h1>
+      <p>In-depth, hands-on reviews across all major tech categories.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Headphones</button>
+        <button class="filter-btn">Keyboards</button>
+        <button class="filter-btn">Monitors</button>
+        <button class="filter-btn">Smartphones</button>
+        <button class="filter-btn">Cameras</button>
+        <button class="filter-btn">Laptops</button>
+        <button class="filter-btn">Smart Home</button>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">🎧<div class="product-badge">Best Seller</div></div>
+          <div class="product-body">
+            <div class="product-category">Headphones</div>
+            <div class="product-name">Sony WH-1000XM5</div>
+            <div class="product-desc">The definitive over-ear ANC headphone experience for 2025.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="rating-count">(12,438)</span></div>
+            <ul class="product-features"><li>30h battery + fast charge</li><li>Industry-best ANC</li><li>LDAC codec support</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Amazing ANC</li><li>Comfort</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Price</li><li>No fold</li></ul></div>
+            </div>
+            <div class="product-price">$279<span>$349</span></div>
+            <a href="https://www.amazon.com/s?k=Sony+WH-1000XM5&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">⌚<div class="product-badge new">New</div></div>
+          <div class="product-body">
+            <div class="product-category">Smartwatch</div>
+            <div class="product-name">Apple Watch Ultra 2</div>
+            <div class="product-desc">The most capable Apple Watch ever built — for adventure, fitness, and everyday precision.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="rating-count">(8,901)</span></div>
+            <ul class="product-features"><li>60h battery (low-power)</li><li>Titanium case</li><li>Dual-frequency GPS</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Battery life</li><li>Rugged</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Bulky</li><li>Apple only</li></ul></div>
+            </div>
+            <div class="product-price">$799</div>
+            <a href="https://www.amazon.com/s?k=Apple+Watch+Ultra+2&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">📷<div class="product-badge hot">Hot</div></div>
+          <div class="product-body">
+            <div class="product-category">Camera</div>
+            <div class="product-name">Sony Alpha A7C II</div>
+            <div class="product-desc">Full-frame mirrorless in a compact body — the ultimate travel camera for enthusiasts.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="rating-count">(4,200)</span></div>
+            <ul class="product-features"><li>33MP full-frame sensor</li><li>AI-based autofocus</li><li>5-axis IBIS</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Compact</li><li>AF accuracy</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>No top LCD</li><li>Battery life</li></ul></div>
+            </div>
+            <div class="product-price">$1,899</div>
+            <a href="https://www.amazon.com/s?k=Sony+A7C+II&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🖥️</div>
+          <div class="product-body">
+            <div class="product-category">Monitor</div>
+            <div class="product-name">Samsung Odyssey G9 (2025)</div>
+            <div class="product-desc">Ultrawide curved OLED gaming monitor — pure immersion for serious gamers.</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.6</span><span class="rating-count">(2,104)</span></div>
+            <ul class="product-features"><li>49" OLED ultrawide</li><li>240Hz refresh rate</li><li>Dual QHD resolution</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Immersive</li><li>OLED blacks</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Price</li><li>Burn-in risk</li></ul></div>
+            </div>
+            <div class="product-price">$1,299</div>
+            <a href="https://www.amazon.com/s?k=Samsung+Odyssey+G9+OLED&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🔊</div>
+          <div class="product-body">
+            <div class="product-category">Speakers</div>
+            <div class="product-name">Sonos Era 300</div>
+            <div class="product-desc">Spatial audio Bluetooth speaker with Dolby Atmos support — redefines home listening.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="rating-count">(3,500)</span></div>
+            <ul class="product-features"><li>Dolby Atmos playback</li><li>Arc Sound Projection</li><li>Wi-Fi & Bluetooth 5.0</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Spatial audio</li><li>Great app</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Expensive</li><li>Needs Wi-Fi</li></ul></div>
+            </div>
+            <div class="product-price">$449</div>
+            <a href="https://www.amazon.com/s?k=Sonos+Era+300&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">💡</div>
+          <div class="product-body">
+            <div class="product-category">Smart Home</div>
+            <div class="product-name">Philips Hue Starter Kit</div>
+            <div class="product-desc">Transform your home lighting with 16 million colors and seamless smart home integration.</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.5</span><span class="rating-count">(22,000)</span></div>
+            <ul class="product-features"><li>Works with Alexa, Google, HomeKit</li><li>16 million colors</li><li>Zigbee protocol</li></ul>
+            <div class="pros-cons">
+              <div class="pros"><div class="pros-title">Pros</div><ul><li>Great ecosystem</li><li>Reliable</li></ul></div>
+              <div class="cons"><div class="cons-title">Cons</div><ul><li>Hub required</li><li>Pricey bulbs</li></ul></div>
+            </div>
+            <div class="product-price">$119</div>
+            <a href="https://www.amazon.com/s?k=Philips+Hue+Starter+Kit&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== TOP PICKS PAGE ===================== -->
+<div class="page" id="page-top-picks">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Curated Lists</div>
+      <h1>Best Products & Top Picks</h1>
+      <p>Our most-recommended products across every category, updated monthly.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="section-label">🏆 Best Overall</div>
+      <div class="section-title" style="margin-bottom:40px;">Top Picks for 2025</div>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr><th>#</th><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Best For</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--yellow);font-weight:800;font-family:var(--font-display);">🥇</td>
+              <td><span class="prod-name">Sony WH-1000XM5</span><span class="top-pick-badge">Top Pick</span></td>
+              <td><span class="tag">Headphones</span></td><td>$279</td>
+              <td class="rating-cell">★★★★★ 4.9</td><td>Travel & Work</td>
+              <td><a href="https://www.amazon.com/s?k=Sony+WH-1000XM5&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td style="color:var(--text2);font-weight:800;font-family:var(--font-display);">🥈</td>
+              <td><span class="prod-name">Apple AirPods Pro 2</span></td>
+              <td><span class="tag">Earbuds</span></td><td>$249</td>
+              <td class="rating-cell">★★★★★ 4.8</td><td>iPhone Users</td>
+              <td><a href="https://www.amazon.com/s?k=AirPods+Pro+2&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td style="color:var(--text2);font-weight:800;font-family:var(--font-display);">🥉</td>
+              <td><span class="prod-name">LG UltraGear 27GP950</span></td>
+              <td><span class="tag">Monitor</span></td><td>$649</td>
+              <td class="rating-cell">★★★★★ 4.8</td><td>Gaming & Design</td>
+              <td><a href="https://www.amazon.com/s?k=LG+UltraGear+27GP950&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-display);font-weight:800;color:var(--text2);">4</span></td>
+              <td><span class="prod-name">Apple Watch Ultra 2</span></td>
+              <td><span class="tag">Smartwatch</span></td><td>$799</td>
+              <td class="rating-cell">★★★★★ 4.9</td><td>Athletes</td>
+              <td><a href="https://www.amazon.com/s?k=Apple+Watch+Ultra+2&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-display);font-weight:800;color:var(--text2);">5</span></td>
+              <td><span class="prod-name">Keychron Q1 Pro</span></td>
+              <td><span class="tag">Keyboard</span></td><td>$169</td>
+              <td class="rating-cell">★★★★★ 4.7</td><td>Desk Setups</td>
+              <td><a href="https://www.amazon.com/s?k=Keychron+Q1+Pro&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon" style="font-size:11px;padding:7px 14px;">Amazon →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="divider"></div>
+      <!-- Budget picks -->
+      <div class="section-label">💰 Budget Picks</div>
+      <div class="section-title" style="margin-bottom:40px;">Best Value Under $100</div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">🎧</div>
+          <div class="product-body">
+            <div class="product-category">Earbuds</div>
+            <div class="product-name">Anker Soundcore Liberty 4 NC</div>
+            <div class="product-desc">Budget ANC earbuds that punch well above their price point.</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.4</span><span class="rating-count">(15,000+)</span></div>
+            <ul class="product-features"><li>98% noise cancellation</li><li>10h + 40h battery</li><li>Spatial audio</li></ul>
+            <div class="product-price">$79</div>
+            <a href="https://www.amazon.com/s?k=Anker+Soundcore+Liberty+4+NC&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🖱️</div>
+          <div class="product-body">
+            <div class="product-category">Mouse</div>
+            <div class="product-name">Logitech G305 Lightspeed</div>
+            <div class="product-desc">Lightweight wireless gaming mouse with 250h battery life.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="rating-count">(30,000+)</span></div>
+            <ul class="product-features"><li>HERO 12K sensor</li><li>250h battery (1x AA)</li><li>Lightspeed wireless</li></ul>
+            <div class="product-price">$49</div>
+            <a href="https://www.amazon.com/s?k=Logitech+G305&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🔌</div>
+          <div class="product-body">
+            <div class="product-category">Charger</div>
+            <div class="product-name">Anker 737 GaNPrime 120W</div>
+            <div class="product-desc">Charge your laptop, phone, and tablet simultaneously at full speed.</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="rating-count">(9,200+)</span></div>
+            <ul class="product-features"><li>3 ports, 120W total</li><li>GaN technology</li><li>Universal compatibility</li></ul>
+            <div class="product-price">$89</div>
+            <a href="https://www.amazon.com/s?k=Anker+737+GaNPrime&tag=YOUR-ASSOCIATE-ID-20" target="_blank" rel="nofollow noopener sponsored" class="btn-amazon">Check Price on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== BLOG PAGE ===================== -->
+<div class="page" id="page-blog">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Buying Guides & Blog</div>
+      <h1>Tech Guides & Articles</h1>
+      <p>In-depth buying guides, tips, and comparisons from our editorial team.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Buying Guides</button>
+        <button class="filter-btn">Reviews</button>
+        <button class="filter-btn">Comparisons</button>
+        <button class="filter-btn">Tips & Tricks</button>
+        <button class="filter-btn">Top Lists</button>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-img">🎧<div class="blog-tag">Buying Guide</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 15, 2025</span><span class="blog-read">8 min read</span></div>
+            <div class="blog-title">Best Noise Cancelling Headphones 2025: The Complete Guide</div>
+            <div class="blog-excerpt">We tested 20+ pairs of ANC headphones so you don't have to. Our top picks cover every budget and use case.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Alex Chen</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">💻<div class="blog-tag">Comparison</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 10, 2025</span><span class="blog-read">12 min read</span></div>
+            <div class="blog-title">MacBook Pro M4 vs Dell XPS 15: Which Laptop Wins in 2025?</div>
+            <div class="blog-excerpt">A deep-dive performance, battery, display, and value comparison to settle the debate once and for all.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Sarah Kim</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">📷<div class="blog-tag">Top List</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Dec 5, 2025</span><span class="blog-read">10 min read</span></div>
+            <div class="blog-title">10 Best Mirrorless Cameras for Beginners in 2025</div>
+            <div class="blog-excerpt">From Sony to Fujifilm, the best entry-level mirrorless cameras for every creative and budget.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Mike Torres</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">🏠<div class="blog-tag">Buying Guide</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Nov 28, 2025</span><span class="blog-read">9 min read</span></div>
+            <div class="blog-title">How to Build the Perfect Smart Home on Any Budget</div>
+            <div class="blog-excerpt">From smart bulbs to security systems — a step-by-step guide to building your connected home in 2025.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Alex Chen</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">🖥️<div class="blog-tag">Buying Guide</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Nov 20, 2025</span><span class="blog-read">7 min read</span></div>
+            <div class="blog-title">Monitor Buying Guide: Resolution, Refresh Rate & Panel Types Explained</div>
+            <div class="blog-excerpt">Everything you need to know about choosing a monitor, from IPS vs OLED to Hz and HDR — simplified.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Sarah Kim</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">⌚<div class="blog-tag">Comparison</div></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-date">Nov 14, 2025</span><span class="blog-read">11 min read</span></div>
+            <div class="blog-title">Apple Watch vs Galaxy Watch vs Garmin: Which Smartwatch Is Right for You?</div>
+            <div class="blog-excerpt">Three flagships, three ecosystems, one decision. We break it all down with real-world testing data.</div>
+            <div class="blog-footer"><div class="blog-author"><div class="author-avatar">👤</div>Mike Torres</div><span class="read-more link-arrow">Read More</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Our Story</div>
+      <h1>About TechPulse</h1>
+      <p>We're independent tech reviewers obsessed with helping you find the best products.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div style="max-width: 760px; margin-bottom: 64px;">
+        <div class="section-label">📖 Our Mission</div>
+        <div class="section-title">We Test So You Don't Have To</div>
+        <p style="color:var(--text2); font-size:16px; line-height:1.8; margin-bottom:20px;">TechPulse was founded in 2021 by a team of passionate tech enthusiasts who were frustrated by review sites that prioritized clicks over honesty. We believe in rigorous, hands-on testing and transparent editorial standards.</p>
+        <p style="color:var(--text2); font-size:16px; line-height:1.8; margin-bottom:20px;">Every product we recommend has been personally tested by our team. We never accept payment for positive reviews, and we disclose all affiliate relationships clearly.</p>
+        <p style="color:var(--text2); font-size:16px; line-height:1.8;">Our editorial independence is our greatest asset — and a promise to our readers.</p>
+      </div>
+      <div class="section-label">👥 The Team</div>
+      <div class="section-title" style="margin-bottom:40px;">Meet Our Reviewers</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-name">Alex Chen</div>
+          <div class="team-role">Founder & Editor</div>
+          <div class="team-bio">10+ years in consumer electronics. Former product manager at a major tech firm. Specializes in audio and laptops.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍💼</div>
+          <div class="team-name">Sarah Kim</div>
+          <div class="team-role">Senior Reviewer</div>
+          <div class="team-bio">Ex-engineer with a passion for cameras and display technology. Certified in color science.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🎨</div>
+          <div class="team-name">Mike Torres</div>
+          <div class="team-role">Gadgets Editor</div>
+          <div class="team-bio">Covers smart home, wearables, and gaming peripherals. Professional photographer on the side.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🔬</div>
+          <div class="team-name">Priya Nair</div>
+          <div class="team-role">Research Analyst</div>
+          <div class="team-bio">Runs our benchmark lab. Specializes in performance testing methodologies and data analysis.</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="newsletter-section">
+        <div class="section-label">📬 Stay Connected</div>
+        <h2>Join 120,000+ Tech Readers</h2>
+        <p>Weekly roundups of the best deals, new reviews, and buying guides.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com">
+          <button class="btn btn-primary">Subscribe Free</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Get In Touch</div>
+      <h1>Contact Us</h1>
+      <p>Have a question, review request, or partnership inquiry? We'd love to hear from you.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label">✉ Send a Message</div>
+          <div class="section-title" style="margin-bottom:32px;">Let's Talk</div>
+          <div class="contact-form">
+            <label>Your Name</label>
+            <input type="text" placeholder="Jane Smith">
+            <label>Email Address</label>
+            <input type="email" placeholder="jane@example.com">
+            <label>Subject</label>
+            <select><option>General Inquiry</option><option>Review Request</option><option>Partnership / PR</option><option>Report an Error</option><option>Other</option></select>
+            <label>Message</label>
+            <textarea placeholder="Tell us what's on your mind..."></textarea>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">📍 Contact Info</div>
+          <div class="section-title" style="margin-bottom:32px;">Other Ways to Reach Us</div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div><div style="font-weight:600;margin-bottom:4px;">Email</div><div style="color:var(--text2);font-size:14px;">hello@techpulse.example.com</div><div style="color:var(--text3);font-size:12px;">We reply within 48 hours</div></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📦</div>
+            <div><div style="font-weight:600;margin-bottom:4px;">Review Submissions</div><div style="color:var(--text2);font-size:14px;">reviews@techpulse.example.com</div><div style="color:var(--text3);font-size:12px;">For PR and product samples</div></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🤝</div>
+            <div><div style="font-weight:600;margin-bottom:4px;">Partnerships</div><div style="color:var(--text2);font-size:14px;">partners@techpulse.example.com</div><div style="color:var(--text3);font-size:12px;">Advertising & collaborations</div></div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-top:32px;">
+            <div style="font-weight:700;margin-bottom:8px;">📋 Editorial Standards</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7;">All reviews are independent. We never accept payment for reviews. Products reviewed are either purchased by us or loaned for testing — always disclosed in the article.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PRIVACY POLICY PAGE ===================== -->
+<div class="page" id="page-privacy">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Legal</div>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 1, 2025</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="policy-content">
+        <div class="highlight-box"><p>This Privacy Policy explains how TechPulse ("we", "us", or "our") collects, uses, and shares information about you when you use our website.</p></div>
+        <h2>1. Information We Collect</h2>
+        <p>We collect information you provide directly to us, such as your name and email address when you subscribe to our newsletter or contact us through our contact form.</p>
+        <p>We also automatically collect certain information when you visit our website, including:</p>
+        <ul>
+          <li>Log data (IP address, browser type, pages visited, time and date of visit)</li>
+          <li>Device information (hardware model, operating system)</li>
+          <li>Cookie data and similar tracking technologies</li>
+          <li>Analytics data about how you interact with our content</li>
+        </ul>
+        <h2>2. How We Use Your Information</h2>
+        <p>We use the information we collect to operate, maintain, and improve our website; send you newsletters and updates (if subscribed); respond to your comments and questions; and analyze website usage to improve content.</p>
+        <h2>3. Cookies & Tracking Technologies</h2>
+        <p>We use cookies and similar tracking technologies to track activity on our website and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, some portions of our website may not function properly.</p>
+        <p>We use Google Analytics to analyze website traffic. Google Analytics uses cookies to collect data about your visits. You can opt out via Google's opt-out tool.</p>
+        <h2>4. Third-Party Services</h2>
+        <p>Our website contains affiliate links to Amazon.com and other retailers. When you click these links, those third parties may collect data about you subject to their own privacy policies. Amazon's privacy policy is available at amazon.com/privacy.</p>
+        <p>We are a participant in the Amazon Services LLC Associates Program, an affiliate advertising program. As an Amazon Associate, we earn commissions from qualifying purchases made through our links.</p>
+        <h2>5. Information Sharing</h2>
+        <p>We do not sell, trade, or otherwise transfer your personally identifiable information to third parties. This does not include trusted third parties who assist us in operating our website, so long as those parties agree to keep this information confidential.</p>
+        <h2>6. Data Security</h2>
+        <p>We implement industry-standard security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
+        <h2>7. Children's Privacy</h2>
+        <p>Our website is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13.</p>
+        <h2>8. Your Rights</h2>
+        <p>Depending on your location, you may have the right to access, correct, or delete your personal data. To exercise these rights, please contact us at privacy@techpulse.example.com.</p>
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date at the top.</p>
+        <h2>10. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us at: privacy@techpulse.example.com</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== AFFILIATE DISCLOSURE PAGE ===================== -->
+<div class="page" id="page-disclosure">
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-label">Transparency</div>
+      <h1>Affiliate Disclosure</h1>
+      <p>Last updated: December 1, 2025</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="policy-content">
+        <div class="highlight-box">
+          <p>⚡ As an Amazon Associate I earn from qualifying purchases. This means TechPulse earns a small commission when you click our Amazon links and make a purchase — at no extra cost to you.</p>
+        </div>
+        <h2>Amazon Associates Program</h2>
+        <p>TechPulse is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
+        <p>When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to, the Amazon Associate Program.</p>
+        <h2>Our Editorial Standards</h2>
+        <p>While we do receive affiliate commissions, this does not influence our editorial content in any way. Our reviews and recommendations are based solely on our independent testing and analysis. We would recommend (or not recommend) a product the same way regardless of whether we have an affiliate relationship.</p>
+        <p>We believe in full transparency. Every affiliate link on our site is identified where possible. If a product is given to us for review, we disclose that in the article.</p>
+        <h2>How Affiliate Links Work</h2>
+        <p>When you click a "Check Price on Amazon" button or any Amazon link on our site, you are directed to Amazon's website. If you purchase anything during that session (not just the item we linked to), we may earn a small commission. The price you pay is identical to what you'd pay going directly to Amazon.</p>
+        <h2>Other Affiliate Relationships</h2>
+        <p>From time to time, TechPulse may also have affiliate relationships with other retailers beyond Amazon. These will always be disclosed prominently near the relevant links.</p>
+        <h2>Questions?</h2>
+        <p>If you have any questions about our affiliate relationships or editorial policy, please contact us at: disclosure@techpulse.example.com</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-dot"></span>TechPulse</div>
+        <p class="footer-desc">Independent technology reviews, buying guides, and product comparisons. Helping you find the best gadgets since 2021.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Reviews</h4>
+        <a href="#" onclick="showPage('reviews')">Headphones</a>
+        <a href="#" onclick="showPage('reviews')">Monitors</a>
+        <a href="#" onclick="showPage('reviews')">Keyboards</a>
+        <a href="#" onclick="showPage('reviews')">Cameras</a>
+        <a href="#" onclick="showPage('reviews')">Smart Home</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="#" onclick="showPage('blog')">Buying Guides</a>
+        <a href="#" onclick="showPage('blog')">Comparisons</a>
+        <a href="#" onclick="showPage('top-picks')">Top Picks</a>
+        <a href="#" onclick="showPage('blog')">Tips & Tricks</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+        <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+        <a href="#" onclick="showPage('disclosure')">Affiliate Disclosure</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 TechPulse. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#" onclick="showPage('privacy')">Privacy</a>
+        <a href="#" onclick="showPage('disclosure')">Disclosure</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+    </div>
+    <div class="footer-disclosure">
+      ⚡ <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. TechPulse participates in the Amazon Services LLC Associates Program. Product prices and availability are accurate as of the date indicated and are subject to change.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id);
+    if (target) { target.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  }
+  function setActive(el) {
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Mobile nav
+  function toggleMobile() {
+    const nav = document.getElementById('mobileNav');
+    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  }
+  function closeMobile() {
+    document.getElementById('mobileNav').style.display = 'none';
+  }
+
+  // Filter buttons (cosmetic)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Newsletter form
+  document.querySelectorAll('.newsletter-form').forEach(form => {
+    const btn = form.querySelector('.btn');
+    btn.addEventListener('click', () => {
+      btn.textContent = '✓ Subscribed!';
+      btn.style.background = 'var(--green)';
+    });
+  });
+</script>
+</body>
+</html>
